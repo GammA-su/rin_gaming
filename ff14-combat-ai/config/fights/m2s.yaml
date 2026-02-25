@@ -1,0 +1,89 @@
+fight_name: "AAC Light-Heavyweight M2 (Savage)"
+abbreviation: "M2S"
+boss_name: "Honey B. Lovely"
+total_duration_approx: 620
+enrage_time: 630
+notes:
+  - "Placeholder timeline scaffold. Verify exact timings/mechanics from The Balance Discord, FF14 Toolbox, and Hector Lectures."
+phases:
+  - phase: 1
+    start_time: 0
+    end_time: 210
+    mechanics:
+      - time: 10
+        name: "Sweet Burst"
+        type: raidwide
+        description: "Opening raidwide damage."
+        mitigation_needed: true
+        healing_needed: true
+      - time: 23
+        name: "Honeyed Cleaver"
+        type: tankbuster
+        description: "Tankbuster on primary target."
+        mitigation_needed: true
+      - time: 38
+        name: "Sticky Pattern"
+        type: positional
+        description: "Arena pattern requires quick lane adjustments."
+      - time: 57
+        name: "Party Spread"
+        type: spread
+        description: "Spread markers; maintain uptime while separating."
+      - time: 79
+        name: "Add Wave 1"
+        type: adds
+        description: "Prioritize add cleanup before next raidwide."
+  - phase: 2
+    start_time: 210
+    end_time: 420
+    mechanics:
+      - time: 220
+        name: "Double Sweet Burst"
+        type: raidwide
+        description: "Two-hit raidwide sequence."
+        mitigation_needed: true
+        healing_needed: true
+      - time: 247
+        name: "Honeyed Cleaver 2"
+        type: tankbuster
+        description: "Tankbuster with tighter mitigation requirement."
+        mitigation_needed: true
+      - time: 266
+        name: "Stack Sequence"
+        type: stack
+        description: "Group stack into immediate movement follow-up."
+      - time: 292
+        name: "Sticky Pattern 2"
+        type: positional
+        description: "Move through alternating unsafe sectors."
+      - time: 318
+        name: "Add Wave 2"
+        type: adds
+        description: "Burst adds and prepare for transition."
+  - phase: 3
+    start_time: 420
+    end_time: 630
+    mechanics:
+      - time: 432
+        name: "Sweet Burst 3"
+        type: raidwide
+        description: "High damage raidwide in final burn."
+        mitigation_needed: true
+        healing_needed: true
+      - time: 456
+        name: "Honeyed Cleaver 3"
+        type: tankbuster
+        description: "Final buster, invuln if needed."
+        mitigation_needed: true
+      - time: 485
+        name: "Final Sticky Dance"
+        type: positional
+        description: "Complex movement check before enrage."
+      - time: 520
+        name: "Last Stack/Spread"
+        type: misc
+        description: "Resolve combined stack/spread pattern."
+      - time: 630
+        name: "Hard Enrage"
+        type: enrage
+        description: "Raid wipe if DPS check fails."

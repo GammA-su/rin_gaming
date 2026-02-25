@@ -1,0 +1,17 @@
+mss
+opencv-python-headless
+numpy
+ultralytics
+easyocr
+pyyaml
+pydantic
+pydirectinput
+requests
+Pillow
+
+[dashboard]
+flask
+flask-socketio
+
+[dev]
+pytest

@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ff14-combat-ai"
+version = "0.1.0"
+description = "Computer-vision + local-LLM combat automation scaffolding for FF14"
+requires-python = ">=3.11"
+dependencies = [
+  "mss",
+  "opencv-python-headless",
+  "numpy",
+  "ultralytics",
+  "easyocr",
+  "pyyaml",
+  "pydantic",
+  "pydirectinput",
+  "requests",
+  "Pillow",
+]
+
+[project.optional-dependencies]
+dashboard = [
+  "flask",
+  "flask-socketio",
+]
+dev = [
+  "pytest",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

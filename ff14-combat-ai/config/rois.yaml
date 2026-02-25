@@ -1,0 +1,86 @@
+settings:
+  hotbar_slot_size: 40
+  hotbar_slot_spacing: 2
+  hotbar_slot_count: 12
+
+player_hp_bar:
+  x: 40
+  y: 860
+  w: 320
+  h: 18
+player_mp_bar:
+  x: 40
+  y: 884
+  w: 320
+  h: 18
+player_job_gauge:
+  x: 560
+  y: 890
+  w: 220
+  h: 24
+
+target_hp_bar:
+  x: 760
+  y: 42
+  w: 340
+  h: 20
+target_cast_bar:
+  x: 730
+  y: 76
+  w: 400
+  h: 28
+target_info:
+  x: 760
+  y: 18
+  w: 340
+  h: 22
+
+focus_target_hp_bar:
+  x: 1140
+  y: 42
+  w: 280
+  h: 18
+focus_target_cast_bar:
+  x: 1120
+  y: 68
+  w: 320
+  h: 24
+
+party_list:
+  x: 1540
+  y: 250
+  w: 340
+  h: 560
+
+hotbar_1:
+  x: 560
+  y: 980
+  w: 502
+  h: 48
+hotbar_2:
+  x: 560
+  y: 1032
+  w: 502
+  h: 48
+hotbar_3:
+  x: 560
+  y: 1084
+  w: 502
+  h: 48
+
+buff_bar:
+  x: 780
+  y: 126
+  w: 520
+  h: 52
+debuff_bar:
+  x: 780
+  y: 182
+  w: 520
+  h: 52
+
+game_world:
+  x: 0
+  y: 0
+  w: 1920
+  h: 1080

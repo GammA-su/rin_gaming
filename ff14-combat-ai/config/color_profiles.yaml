@@ -1,0 +1,15 @@
+player_hp:
+  filled_hsv_low: [35, 100, 100]
+  filled_hsv_high: [85, 255, 255]
+
+player_mp:
+  filled_hsv_low: [140, 80, 100]
+  filled_hsv_high: [170, 255, 255]
+
+target_hp:
+  filled_hsv_low: [0, 100, 100]
+  filled_hsv_high: [90, 255, 255]
+
+segmented:
+  filled_hsv_low: [0, 60, 80]
+  filled_hsv_high: [179, 255, 255]

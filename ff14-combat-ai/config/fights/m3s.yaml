@@ -1,0 +1,89 @@
+fight_name: "AAC Light-Heavyweight M3 (Savage)"
+abbreviation: "M3S"
+boss_name: "Brute Bomber"
+total_duration_approx: 640
+enrage_time: 648
+notes:
+  - "Placeholder timeline scaffold. Verify exact timings/mechanics from The Balance Discord, FF14 Toolbox, and Hector Lectures."
+phases:
+  - phase: 1
+    start_time: 0
+    end_time: 220
+    mechanics:
+      - time: 9
+        name: "Bombardment"
+        type: raidwide
+        description: "Opening raidwide blast."
+        mitigation_needed: true
+        healing_needed: true
+      - time: 20
+        name: "Demolition Fist"
+        type: tankbuster
+        description: "Heavy physical tankbuster."
+        mitigation_needed: true
+      - time: 36
+        name: "Blast Lane"
+        type: positional
+        description: "Line-based AoE pattern; shift into safe lane."
+      - time: 58
+        name: "Spread Charges"
+        type: spread
+        description: "Spread markers while continuing movement."
+      - time: 84
+        name: "Bomb Adds"
+        type: adds
+        description: "Adds spawn; prioritize before next pattern."
+  - phase: 2
+    start_time: 220
+    end_time: 430
+    mechanics:
+      - time: 232
+        name: "Bombardment 2"
+        type: raidwide
+        description: "Raidwide with bleed follow-up."
+        mitigation_needed: true
+        healing_needed: true
+      - time: 252
+        name: "Demolition Fist 2"
+        type: tankbuster
+        description: "Dual-hit buster sequence."
+        mitigation_needed: true
+      - time: 278
+        name: "Blast Lane 2"
+        type: positional
+        description: "Alternating line AoEs; pre-position early."
+      - time: 302
+        name: "Stacked Charges"
+        type: stack
+        description: "Group stack during rotational hazard."
+      - time: 336
+        name: "Bomb Adds 2"
+        type: adds
+        description: "Second add check; burn fast."
+  - phase: 3
+    start_time: 430
+    end_time: 648
+    mechanics:
+      - time: 442
+        name: "Bombardment 3"
+        type: raidwide
+        description: "High incoming damage before final mechanics."
+        mitigation_needed: true
+        healing_needed: true
+      - time: 468
+        name: "Demolition Fist 3"
+        type: tankbuster
+        description: "Final tankbuster window."
+        mitigation_needed: true
+      - time: 500
+        name: "Brutal Pattern"
+        type: positional
+        description: "Rapid sequence with minimal safe zones."
+      - time: 536
+        name: "Final Charge Resolve"
+        type: movement
+        description: "Movement-heavy finale; prioritize safety."
+      - time: 648
+        name: "Hard Enrage"
+        type: enrage
+        description: "Raid wipe if boss survives."

@@ -1,0 +1,118 @@
+job_name: "White Mage"
+abbreviation: "WHM"
+role: "healer"
+gcd_base: 2.5
+
+abilities:
+  glare_iii: {type: gcd, cast_time: 1.5, recast: 2.5, mp_cost: 400}
+  dia: {type: gcd, cast_time: 1.5, recast: 2.5, mp_cost: 400}
+  holy_iii: {type: gcd, cast_time: 2.5, recast: 2.5, mp_cost: 400}
+  cure_ii: {type: gcd, cast_time: 1.5, recast: 2.5, mp_cost: 1000}
+  medica_ii: {type: gcd, cast_time: 2.0, recast: 2.5, mp_cost: 1000}
+  regen: {type: gcd, cast_time: 1.5, recast: 2.5, mp_cost: 500}
+  afflatus_solace: {type: gcd, cast_time: 0.0, recast: 2.5, lily_cost: 1}
+  afflatus_rapture: {type: gcd, cast_time: 0.0, recast: 2.5, lily_cost: 1}
+  afflatus_misery: {type: gcd, cast_time: 0.0, recast: 2.5, blood_lily_cost: 3}
+  assize: {type: ogcd, recast: 40.0}
+  tetragrammaton: {type: ogcd, recast: 60.0}
+  benediction: {type: ogcd, recast: 180.0}
+  divine_benison: {type: ogcd, recast: 30.0}
+  aquaveil: {type: ogcd, recast: 60.0}
+  temperance: {type: ogcd, recast: 120.0}
+  liturgy_of_the_bell: {type: ogcd, recast: 180.0}
+  thin_air: {type: ogcd, recast: 60.0, charges: 2}
+  presence_of_mind: {type: ogcd, recast: 120.0}
+  swiftcast: {type: ogcd, recast: 60.0}
+  lucid_dreaming: {type: ogcd, recast: 60.0}
+  raise: {type: gcd, cast_time: 8.0, recast: 2.5, mp_cost: 2400}
+  sprint: {type: ogcd, recast: 60.0}
+
+rotation_text: |
+  White Mage priority:
+  1. If party is stable, maintain `dia` and cast `glare_iii` as filler.
+  2. Use oGCD healing first: `assize`, `tetragrammaton`, `benediction`.
+  3. Use GCD heals (`cure_ii`, `medica_ii`) only when oGCD tools are exhausted.
+  4. Spend Lilies with `afflatus_solace`/`afflatus_rapture` for movement and healing.
+  5. Convert 3 Blood Lily stacks to `afflatus_misery` during burst windows.
+  6. Use `temperance` and `liturgy_of_the_bell` for planned raidwide damage.
+  7. Trigger emergency `benediction` when tank HP is critically low.
+
+rotation_priority: |
+  White Mage priority:
+  1. If party is stable, maintain `dia` and cast `glare_iii` as filler.
+  2. Use oGCD healing first: `assize`, `tetragrammaton`, `benediction`.
+  3. Use GCD heals (`cure_ii`, `medica_ii`) only when oGCD tools are exhausted.
+  4. Spend Lilies with `afflatus_solace`/`afflatus_rapture` for movement and healing.
+  5. Convert 3 Blood Lily stacks to `afflatus_misery` during burst windows.
+  6. Use `temperance` and `liturgy_of_the_bell` for planned raidwide damage.
+  7. Trigger emergency `benediction` when tank HP is critically low.
+
+priority_rules:
+  - name: emergency_benediction
+    priority: 110
+    condition: "job_gauge.raw_values.tank_hp_pct < 0.25"
+    action: "benediction"
+    override: true
+  - name: tank_triage_tetra
+    priority: 105
+    condition: "job_gauge.raw_values.tank_hp_pct < 0.45"
+    action: "tetragrammaton"
+  - name: raidwide_mitigation
+    priority: 95
+    condition: "job_gauge.raw_values.raidwide_incoming == true"
+    action: "temperance"
+  - name: refresh_dia
+    priority: 90
+    condition: "job_gauge.raw_values.dia_remaining < 3"
+    action: "dia"
+  - name: misery_window
+    priority: 86
+    condition: "job_gauge.raw_values.blood_lily_stacks >= 3"
+    action: "afflatus_misery"
+  - name: movement_casting
+    priority: 84
+    condition: "job_gauge.raw_values.movement_required == true"
+    action: "swiftcast"
+
+rules:
+  - name: aoe_escape
+    priority: 115
+    condition: {field: "ground_aoes.0.threatens_player", operator: "==", value: true}
+    action: {type: "dodge", direction: "out"}
+  - name: self_preservation
+    priority: 108
+    condition: {field: "player.hp_pct", operator: "<", value: 0.3}
+    action: {type: "ability", ability_name: "divine_benison"}
+
+gauge_fields:
+  - lily_count
+  - blood_lily_stacks
+  - dia_remaining
+  - tank_hp_pct
+  - raidwide_incoming
+  - movement_required
+  - raise_needed
+
+opener:
+  - dia
+  - glare_iii
+  - presence_of_mind
+  - glare_iii
+  - assize
+  - glare_iii
+  - glare_iii
+
+gcd_abilities: [glare_iii, dia, holy_iii, cure_ii, medica_ii, regen, afflatus_solace, afflatus_rapture, afflatus_misery, raise]
+ogcd_abilities: [assize, tetragrammaton, benediction, divine_benison, aquaveil, temperance, liturgy_of_the_bell, thin_air, presence_of_mind, swiftcast, lucid_dreaming, sprint]
+
+defensive_abilities: [benediction, tetragrammaton, divine_benison, aquaveil, temperance, liturgy_of_the_bell]
+interrupt_abilities: []
+sprint_ability: sprint
+interruptible_casts: []
+dot_ability: dia
+dot_refresh_sec: 3.0
+healer_filler: glare_iii
+melee_combo: []
+
+important_buffs: [temperance, liturgy_of_the_bell, presence_of_mind, thin_air]
+important_debuffs: [dia_dot]

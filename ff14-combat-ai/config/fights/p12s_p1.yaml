@@ -1,0 +1,14 @@
+fight_name: "Anabaseios: The Twelfth Circle (Savage) - Phase 1"
+timeline:
+  - time: 10
+    mechanic: "Ultima"
+    type: raidwide
+    note: "Shield/mitigate"
+  - time: 25
+    mechanic: "Trinity of Souls"
+    type: positional
+    note: "Watch boss wings, dodge to safe side"
+  - time: 45
+    mechanic: "Paradeigma"
+    type: adds
+    note: "Kill adds, avoid tethers"

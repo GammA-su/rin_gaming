@@ -1,0 +1,141 @@
+job_name: "Black Mage"
+abbreviation: "BLM"
+role: "caster_dps"
+gcd_base: 2.5
+
+abilities:
+  fire_i: {type: gcd, cast_time: 2.5, recast: 2.5, mp_cost: 400}
+  fire_iii: {type: gcd, cast_time: 3.5, recast: 2.5, mp_cost: 2000}
+  fire_iv: {type: gcd, cast_time: 2.8, recast: 2.5, mp_cost: 800, requires: astral_fire}
+  despair: {type: gcd, cast_time: 3.0, recast: 2.5, mp_cost: all, requires: astral_fire}
+  blizzard_iii: {type: gcd, cast_time: 3.5, recast: 2.5, mp_cost: 0}
+  blizzard_iv: {type: gcd, cast_time: 2.8, recast: 2.5, mp_cost: 0, requires: umbral_ice}
+  paradox: {type: gcd, cast_time: 2.5, recast: 2.5, mp_cost: 0}
+  thunder_iii: {type: gcd, cast_time: 2.5, recast: 2.5, mp_cost: 400}
+  xenoglossy: {type: gcd, cast_time: 0.0, recast: 2.5, polyglot_cost: 1}
+  foul: {type: gcd, cast_time: 0.0, recast: 2.5, polyglot_cost: 1}
+  transpose: {type: ogcd, recast: 5.0, description: "Swap Astral Fire and Umbral Ice"}
+  triplecast: {type: ogcd, recast: 60.0, charges: 2}
+  swiftcast: {type: ogcd, recast: 60.0}
+  sharpcast: {type: ogcd, recast: 30.0}
+  ley_lines: {type: ogcd, recast: 120.0}
+  amplifier: {type: ogcd, recast: 120.0}
+  manafont: {type: ogcd, recast: 100.0}
+  aetherial_manipulation: {type: ogcd, recast: 10.0}
+  manaward: {type: ogcd, recast: 120.0}
+  addle: {type: ogcd, recast: 90.0}
+  sprint: {type: ogcd, recast: 60.0}
+
+rotation_text: |
+  Priority system for Black Mage:
+  1. NEVER drop Enochian. If enochian timer is low, use `transpose`/`paradox`.
+  2. In Astral Fire, spend MP on `fire_iv`; close with `despair` at low MP.
+  3. In Umbral Ice, recover with `blizzard_iv`, then prepare Fire phase.
+  4. Maintain `thunder_iii` DoT uptime on the target.
+  5. Spend Polyglot with `xenoglossy` before overcapping at 2 stacks.
+  6. Use movement tools `triplecast`, `swiftcast`, `xenoglossy`, `aetherial_manipulation`.
+  7. Place `ley_lines` in safe windows; leave them for lethal mechanics.
+  8. Weave `amplifier` and `manafont` in burst alignment windows.
+
+rotation_priority: |
+  Priority system for Black Mage:
+  1. NEVER drop Enochian. If enochian timer is low, use `transpose`/`paradox`.
+  2. In Astral Fire, spend MP on `fire_iv`; close with `despair` at low MP.
+  3. In Umbral Ice, recover with `blizzard_iv`, then prepare Fire phase.
+  4. Maintain `thunder_iii` DoT uptime on the target.
+  5. Spend Polyglot with `xenoglossy` before overcapping at 2 stacks.
+  6. Use movement tools `triplecast`, `swiftcast`, `xenoglossy`, `aetherial_manipulation`.
+  7. Place `ley_lines` in safe windows; leave them for lethal mechanics.
+  8. Weave `amplifier` and `manafont` in burst alignment windows.
+
+priority_rules:
+  - name: enochian_emergency
+    priority: 100
+    condition: "job_gauge.raw_values.enochian_timer < 4"
+    action: "transpose"
+    override: true
+  - name: avoid_polyglot_overcap
+    priority: 95
+    condition: "job_gauge.raw_values.polyglot_stacks >= 2"
+    action: "xenoglossy"
+  - name: refresh_thunder_dot
+    priority: 88
+    condition: "job_gauge.raw_values.thunder_dot_remaining < 3"
+    action: "thunder_iii"
+  - name: astral_fire_finish
+    priority: 84
+    condition: "player.mp_pct < 0.1"
+    action: "despair"
+  - name: movement_tooling
+    priority: 82
+    condition: "job_gauge.raw_values.movement_required == true"
+    action: "triplecast"
+
+rules:
+  - name: survival_manaward
+    priority: 110
+    condition: {field: "player.hp_pct", operator: "<", value: 0.2}
+    action: {type: "ability", ability_name: "manaward"}
+  - name: aoe_escape
+    priority: 108
+    condition: {field: "ground_aoes.0.threatens_player", operator: "==", value: true}
+    action: {type: "dodge", direction: "out"}
+
+gauge_fields:
+  - enochian_active
+  - enochian_timer
+  - umbral_ice_stacks
+  - astral_fire_stacks
+  - polyglot_stacks
+  - umbral_hearts
+  - thunder_dot_remaining
+  - movement_required
+
+opener:
+  - sharpcast
+  - fire_iii
+  - thunder_iii
+  - ley_lines
+  - fire_iv
+  - fire_iv
+  - fire_iv
+  - triplecast
+  - fire_iv
+  - despair
+  - amplifier
+  - xenoglossy
+
+opener_variants:
+  standard:
+    - sharpcast
+    - fire_iii
+    - thunder_iii
+    - ley_lines
+    - fire_iv
+    - fire_iv
+    - fire_iv
+    - triplecast
+    - despair
+  non_standard_movement:
+    - swiftcast
+    - fire_iii
+    - thunder_iii
+    - triplecast
+    - fire_iv
+    - xenoglossy
+    - despair
+
+gcd_abilities: [fire_i, fire_iii, fire_iv, despair, blizzard_iii, blizzard_iv, paradox, thunder_iii, xenoglossy, foul]
+ogcd_abilities: [transpose, triplecast, swiftcast, sharpcast, ley_lines, amplifier, manafont, aetherial_manipulation, manaward, addle, sprint]
+
+defensive_abilities: [manaward, addle]
+interrupt_abilities: []
+sprint_ability: sprint
+interruptible_casts: []
+dot_ability: thunder_iii
+dot_refresh_sec: 3.0
+healer_filler:
+melee_combo: []
+
+important_buffs: [ley_lines, triplecast, swiftcast, sharpcast, firestarter, thundercloud]
+important_debuffs: [thunder_iii_dot]

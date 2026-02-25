@@ -1,0 +1,34 @@
+{
+  "report": {
+    "frames_evaluated": 1,
+    "compared": 1,
+    "agreements": 1,
+    "agreement_rate": 1.0,
+    "ai_better": [],
+    "human_better": [],
+    "suggestions": [
+      "High agreement session; use this recording as high-quality reference data."
+    ]
+  },
+  "records": [
+    {
+      "time": 100.0,
+      "frame_index": null,
+      "ai_action": {
+        "type": "ability",
+        "ability_name": "fire_iv",
+        "hotbar_slot": null,
+        "direction": null,
+        "target_index": null,
+        "key": null,
+        "modifier": null,
+        "duration_ms": null,
+        "reason": "r"
+      },
+      "human_key": "1",
+      "ai_label": "fire_iv",
+      "human_label": "fire_iv",
+      "agreed": true
+    }
+  ]
+}

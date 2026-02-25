@@ -1,0 +1,94 @@
+fight_name: "AAC Light-Heavyweight M1 (Savage)"
+abbreviation: "M1S"
+boss_name: "Black Cat"
+total_duration_approx: 600
+enrage_time: 612
+notes:
+  - "Placeholder timeline scaffold. Verify exact timings/mechanics from The Balance Discord, FF14 Toolbox, and Hector Lectures."
+phases:
+  - phase: 1
+    start_time: 0
+    end_time: 180
+    mechanics:
+      - time: 8
+        name: "Quadruple Crossing"
+        type: positional
+        description: "Four line AoEs from boss; move to a safe intercardinal lane."
+        dodge_direction: "intercardinal"
+        pre_position_time: 3
+      - time: 15
+        name: "Biscuit Maker"
+        type: tankbuster
+        description: "Single-target physical tankbuster on main tank."
+        mitigation_needed: true
+        pre_position_time: 2
+      - time: 28
+        name: "Raidwide Pulse"
+        type: raidwide
+        description: "Party-wide damage pulse; pre-shield and heal after."
+        mitigation_needed: true
+        healing_needed: true
+      - time: 44
+        name: "Crossing Pattern 2"
+        type: positional
+        description: "Follow telegraphs and rotate to next safe quadrant."
+        pre_position_time: 4
+      - time: 68
+        name: "Stack/Spread Check"
+        type: stack
+        description: "Resolve stack marker first, then spread follow-up."
+        healing_needed: true
+  - phase: 2
+    start_time: 180
+    end_time: 360
+    mechanics:
+      - time: 188
+        name: "Biscuit Maker 2"
+        type: tankbuster
+        description: "Heavier tankbuster. Plan mitigation pairing."
+        mitigation_needed: true
+      - time: 205
+        name: "Arena Sweep"
+        type: positional
+        description: "Large lane-cleave pattern; move to gaps."
+        dodge_direction: "left"
+      - time: 228
+        name: "Raidwide Pulse 2"
+        type: raidwide
+        description: "Sustained raid damage; mitigation and healing required."
+        mitigation_needed: true
+        healing_needed: true
+      - time: 252
+        name: "Cat Crossing Finale"
+        type: spread
+        description: "Spread markers during movement-heavy sequence."
+        pre_position_time: 3
+      - time: 290
+        name: "Mini Enrage Pattern"
+        type: positional
+        description: "High-pressure movement check; prioritize survival."
+  - phase: 3
+    start_time: 360
+    end_time: 612
+    mechanics:
+      - time: 372
+        name: "Biscuit Maker 3"
+        type: tankbuster
+        description: "Late-phase tankbuster; invuln optional."
+        mitigation_needed: true
+      - time: 395
+        name: "Raidwide Pulse 3"
+        type: raidwide
+        description: "Heavy raidwide before final pattern."
+        mitigation_needed: true
+        healing_needed: true
+      - time: 428
+        name: "Crossing Into Enrage"
+        type: positional
+        description: "Final movement set before enrage cast."
+      - time: 612
+        name: "Hard Enrage"
+        type: enrage
+        description: "Raid wipe if boss not defeated."
+        mitigation_needed: false
+        healing_needed: false

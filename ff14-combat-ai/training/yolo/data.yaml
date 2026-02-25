@@ -1,0 +1,12 @@
+path: training/yolo
+train: images
+val: images
+names:
+  0: circle_aoe
+  1: cone_aoe
+  2: line_aoe
+  3: donut_aoe
+  4: stack_marker
+  5: spread_marker
+  6: proximity_marker
+  7: gaze_marker

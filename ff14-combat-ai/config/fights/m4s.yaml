@@ -1,0 +1,89 @@
+fight_name: "AAC Light-Heavyweight M4 (Savage)"
+abbreviation: "M4S"
+boss_name: "Wicked Thunder"
+total_duration_approx: 660
+enrage_time: 672
+notes:
+  - "Placeholder timeline scaffold. Verify exact timings/mechanics from The Balance Discord, FF14 Toolbox, and Hector Lectures."
+phases:
+  - phase: 1
+    start_time: 0
+    end_time: 240
+    mechanics:
+      - time: 11
+        name: "Thunderous Burst"
+        type: raidwide
+        description: "Opening magical raidwide."
+        mitigation_needed: true
+        healing_needed: true
+      - time: 24
+        name: "Bolt Breaker"
+        type: tankbuster
+        description: "Tankbuster on MT; heavy mitigation recommended."
+        mitigation_needed: true
+      - time: 43
+        name: "Lightning Lanes"
+        type: positional
+        description: "Lane AoEs; rotate to safe strip."
+      - time: 67
+        name: "Conductive Spread"
+        type: spread
+        description: "Spread markers with delayed ground effects."
+      - time: 98
+        name: "Add Wave"
+        type: adds
+        description: "Adds spawn. Assign kill order."
+  - phase: 2
+    start_time: 240
+    end_time: 470
+    mechanics:
+      - time: 252
+        name: "Thunderous Burst 2"
+        type: raidwide
+        description: "Two-part raidwide sequence."
+        mitigation_needed: true
+        healing_needed: true
+      - time: 276
+        name: "Bolt Breaker 2"
+        type: tankbuster
+        description: "Tankbuster with possible swap requirement."
+        mitigation_needed: true
+      - time: 304
+        name: "Static Cage"
+        type: stack
+        description: "Stack marker plus movement follow-up."
+      - time: 332
+        name: "Lightning Lanes 2"
+        type: positional
+        description: "Rotating lane hazard; pre-position."
+      - time: 365
+        name: "Intermission Resolve"
+        type: downtime
+        description: "Boss untargetable briefly; prep buffs/mit."
+  - phase: 3
+    start_time: 470
+    end_time: 672
+    mechanics:
+      - time: 484
+        name: "Thunderous Burst 3"
+        type: raidwide
+        description: "Large raidwide entering enrage phase."
+        mitigation_needed: true
+        healing_needed: true
+      - time: 512
+        name: "Bolt Breaker 3"
+        type: tankbuster
+        description: "Final buster; invuln if available."
+        mitigation_needed: true
+      - time: 548
+        name: "Wicked Pattern"
+        type: positional
+        description: "Dense movement sequence with minimal uptime."
+      - time: 586
+        name: "Final Stack/Spread"
+        type: misc
+        description: "Combined stack then spread during burn."
+      - time: 672
+        name: "Hard Enrage"
+        type: enrage
+        description: "Raid wipe if check fails."

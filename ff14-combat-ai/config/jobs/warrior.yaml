@@ -1,0 +1,132 @@
+job_name: "Warrior"
+abbreviation: "WAR"
+role: "tank"
+gcd_base: 2.5
+
+abilities:
+  heavy_swing: {type: gcd, cast_time: 0.0, recast: 2.5}
+  maim: {type: gcd, cast_time: 0.0, recast: 2.5}
+  storms_path: {type: gcd, cast_time: 0.0, recast: 2.5}
+  storms_eye: {type: gcd, cast_time: 0.0, recast: 2.5}
+  fell_cleave: {type: gcd, cast_time: 0.0, recast: 2.5, gauge_cost: 50}
+  inner_chaos: {type: gcd, cast_time: 0.0, recast: 2.5}
+  primal_rend: {type: gcd, cast_time: 0.0, recast: 2.5}
+  tomahawk: {type: gcd, cast_time: 0.0, recast: 2.5}
+  inner_release: {type: ogcd, recast: 60.0}
+  infuriate: {type: ogcd, recast: 60.0, charges: 2}
+  upheaval: {type: ogcd, recast: 30.0}
+  onslaught: {type: ogcd, recast: 30.0, charges: 3}
+  vengeance: {type: ogcd, recast: 120.0}
+  rampart: {type: ogcd, recast: 90.0}
+  bloodwhetting: {type: ogcd, recast: 25.0}
+  shake_it_off: {type: ogcd, recast: 90.0}
+  holmgang: {type: ogcd, recast: 240.0}
+  thrill_of_battle: {type: ogcd, recast: 90.0}
+  equilibrium: {type: ogcd, recast: 60.0}
+  reprisal: {type: ogcd, recast: 60.0}
+  arms_length: {type: ogcd, recast: 120.0}
+  provoke: {type: ogcd, recast: 30.0}
+  shirk: {type: ogcd, recast: 120.0}
+  interject: {type: ogcd, recast: 30.0}
+  sprint: {type: ogcd, recast: 60.0}
+
+rotation_text: |
+  Warrior priority:
+  1. Keep Surging Tempest from combo path (`storms_eye`) uptime.
+  2. Spend Beast Gauge with `fell_cleave`; do not overcap.
+  3. During `inner_release`, prioritize `fell_cleave` spam and `primal_rend`.
+  4. Use `upheaval` on cooldown and weave `onslaught` without clipping.
+  5. Use `infuriate` on cooldown to generate `inner_chaos`.
+  6. For mitigation, rotate `vengeance`, `rampart`, `bloodwhetting`, `shake_it_off`.
+  7. Use `holmgang` proactively for lethal busters if heal support is weak.
+  8. Execute tank swaps with `provoke` then `shirk` after co-tank secures enmity.
+
+rotation_priority: |
+  Warrior priority:
+  1. Keep Surging Tempest from combo path (`storms_eye`) uptime.
+  2. Spend Beast Gauge with `fell_cleave`; do not overcap.
+  3. During `inner_release`, prioritize `fell_cleave` spam and `primal_rend`.
+  4. Use `upheaval` on cooldown and weave `onslaught` without clipping.
+  5. Use `infuriate` on cooldown to generate `inner_chaos`.
+  6. For mitigation, rotate `vengeance`, `rampart`, `bloodwhetting`, `shake_it_off`.
+  7. Use `holmgang` proactively for lethal busters if heal support is weak.
+  8. Execute tank swaps with `provoke` then `shirk` after co-tank secures enmity.
+
+priority_rules:
+  - name: emergency_invuln
+    priority: 105
+    condition: "player.hp_pct < 0.15"
+    action: "holmgang"
+  - name: emergency_self_heal
+    priority: 100
+    condition: "player.hp_pct < 0.45"
+    action: "equilibrium"
+  - name: bloodwhetting_on_danger
+    priority: 96
+    condition: "target.casting == Tank_Buster"
+    action: "bloodwhetting"
+  - name: inner_release_window
+    priority: 90
+    condition: "job_gauge.raw_values.inner_release_stacks >= 1"
+    action: "fell_cleave"
+  - name: prevent_gauge_overcap
+    priority: 86
+    condition: "job_gauge.raw_values.beast_gauge >= 90"
+    action: "fell_cleave"
+  - name: tank_swap_protocol
+    priority: 84
+    condition: "job_gauge.raw_values.tank_swap_required == true"
+    action: "provoke"
+
+rules:
+  - name: aoe_escape
+    priority: 110
+    condition: {field: "ground_aoes.0.threatens_player", operator: "==", value: true}
+    action: {type: "dodge", direction: "out"}
+  - name: mitigation_reprisals
+    priority: 97
+    condition: {field: "target.cast_remaining", operator: "<", value: 2.0}
+    action: {type: "ability", ability_name: "reprisal"}
+
+gauge_fields:
+  - beast_gauge
+  - surging_tempest_remaining
+  - inner_release_stacks
+  - infuriate_charges
+  - nascent_chaos_ready
+  - tank_swap_required
+
+opener:
+  - tomahawk
+  - heavy_swing
+  - maim
+  - storms_eye
+  - infuriate
+  - inner_release
+  - fell_cleave
+  - upheaval
+  - fell_cleave
+  - onslaught
+  - fell_cleave
+  - primal_rend
+
+tank_swap_protocol:
+  - provoke
+  - heavy_swing
+  - shirk
+  - rampart
+
+gcd_abilities: [heavy_swing, maim, storms_path, storms_eye, fell_cleave, inner_chaos, primal_rend, tomahawk]
+ogcd_abilities: [inner_release, infuriate, upheaval, onslaught, vengeance, rampart, bloodwhetting, shake_it_off, holmgang, thrill_of_battle, equilibrium, reprisal, arms_length, provoke, shirk, interject, sprint]
+
+defensive_abilities: [bloodwhetting, equilibrium, vengeance, rampart, thrill_of_battle, shake_it_off, holmgang]
+interrupt_abilities: [interject]
+sprint_ability: sprint
+interruptible_casts: [massive_aoe, tank_buster, lethal_spell]
+dot_ability:
+dot_refresh_sec:
+healer_filler:
+melee_combo: [heavy_swing, maim, storms_path]
+
+important_buffs: [surging_tempest, inner_release, bloodwhetting, vengeance, rampart]
+important_debuffs: []

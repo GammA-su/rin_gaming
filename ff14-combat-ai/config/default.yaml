@@ -1,0 +1,69 @@
+capture:
+  monitor_index: 1
+  target_fps: 30
+  capture_method: mss
+
+recording:
+  enabled: false
+  output_dir: recordings
+  jpeg_quality: 70
+
+roi:
+  hp_bar: [0, 0, 100, 16]
+  mp_bar: [0, 20, 100, 16]
+  cast_bar: [0, 40, 300, 24]
+  buff_area: [0, 64, 500, 64]
+  hotbar_area: [0, 128, 700, 120]
+  arena_area: [0, 260, 1280, 720]
+
+llm:
+  endpoint_url: "http://127.0.0.1:8000/v1/chat/completions"
+  model_name: "local-ff14-model"
+  max_tokens: 128
+  temperature: 0.2
+
+executor:
+  keybind_map:
+    fire_iv: "1"
+    blizzard_iv: "2"
+    xenoglossy: "3"
+    movement_left: "a"
+    movement_right: "d"
+
+strategy:
+  state_change_thresholds:
+    hp_delta: 0.03
+    mp_delta: 0.05
+    cast_remaining_delta_seconds: 0.2
+  llm_call_interval_ms: 400
+
+perception:
+  aoe_detector:
+    model_path: "training/yolo/best.pt"
+  party_reader:
+    member_count: 8
+    row_height: 36
+    role_icon_roi: [0, 0, 24, 24]
+    hp_bar_roi: [28, 4, 140, 10]
+    mp_bar_roi: [28, 18, 100, 8]
+    aggro_roi: [0, 0, 10, 10]
+    debuff_roi: [172, 4, 140, 24]
+    name_roi: [28, 0, 120, 16]
+  enemy_list_reader:
+    max_enemies: 8
+    row_height: 28
+    name_roi: [20, 2, 150, 14]
+    hp_bar_roi: [20, 18, 140, 8]
+    enmity_roi: [2, 2, 12, 12]
+    marker_roi: [164, 2, 14, 14]
+
+external_bridges:
+  act:
+    enabled: false
+    websocket_url: "ws://localhost:10501/MiniParse"
+    fallback_to_cv: true
+  dalamud:
+    enabled: false
+    host: "localhost"
+    port: 7777
+    fallback_to_cv: true

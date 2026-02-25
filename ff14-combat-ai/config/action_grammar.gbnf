@@ -1,0 +1,19 @@
+root ::= ws "{" ws action_field ws "," ws ability_field ws "," ws direction_field ws "," ws target_field ws "," ws reason_field ws "}" ws
+
+action_field ::= "\"action\"" ws ":" ws action_value
+ability_field ::= "\"ability_name\"" ws ":" ws (string | "null")
+direction_field ::= "\"direction\"" ws ":" ws (direction_value | "null")
+target_field ::= "\"target_index\"" ws ":" ws (number | "null")
+reason_field ::= "\"reason\"" ws ":" ws string
+
+action_value ::= "\"ability\"" | "\"dodge\"" | "\"move\"" | "\"target\"" | "\"wait\""
+direction_value ::= "\"left\"" | "\"right\"" | "\"in\"" | "\"out\"" | "\"stack\""
+
+string ::= "\"" char* "\""
+char ::= [^"\\] | "\\" ["\\/bfnrt]
+
+number ::= "-"? int frac?
+int ::= "0" | [1-9] [0-9]*
+frac ::= "." [0-9]+
+
+ws ::= [ \t\n\r]*

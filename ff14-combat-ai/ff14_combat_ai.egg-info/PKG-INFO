@@ -1,0 +1,20 @@
+Metadata-Version: 2.4
+Name: ff14-combat-ai
+Version: 0.1.0
+Summary: Computer-vision + local-LLM combat automation scaffolding for FF14
+Requires-Python: >=3.11
+Requires-Dist: mss
+Requires-Dist: opencv-python-headless
+Requires-Dist: numpy
+Requires-Dist: ultralytics
+Requires-Dist: easyocr
+Requires-Dist: pyyaml
+Requires-Dist: pydantic
+Requires-Dist: pydirectinput
+Requires-Dist: requests
+Requires-Dist: Pillow
+Provides-Extra: dashboard
+Requires-Dist: flask; extra == "dashboard"
+Requires-Dist: flask-socketio; extra == "dashboard"
+Provides-Extra: dev
+Requires-Dist: pytest; extra == "dev"

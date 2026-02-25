@@ -1,0 +1,77 @@
+fight_name: "Current Extreme Trial (EX4) - Placeholder"
+abbreviation: "EX4"
+boss_name: "TBD"
+total_duration_approx: 540
+enrage_time: 560
+notes:
+  - "This is a placeholder scaffold for the current extreme trial timeline."
+  - "Fill exact mechanic names/timings from The Balance Discord, FF14 Toolbox, and Hector Lectures."
+phases:
+  - phase: 1
+    start_time: 0
+    end_time: 180
+    mechanics:
+      - time: 10
+        name: "Opening Raidwide (Placeholder)"
+        type: raidwide
+        description: "Mitigate and top party."
+        mitigation_needed: true
+        healing_needed: true
+      - time: 24
+        name: "Tankbuster (Placeholder)"
+        type: tankbuster
+        description: "Single-target tankbuster."
+        mitigation_needed: true
+      - time: 42
+        name: "Positional Mechanic A (Placeholder)"
+        type: positional
+        description: "Move to assigned safe zone."
+      - time: 66
+        name: "Spread Pattern (Placeholder)"
+        type: spread
+        description: "Spread for markers."
+  - phase: 2
+    start_time: 180
+    end_time: 360
+    mechanics:
+      - time: 192
+        name: "Raidwide 2 (Placeholder)"
+        type: raidwide
+        description: "Heavy raid damage."
+        mitigation_needed: true
+        healing_needed: true
+      - time: 214
+        name: "Stack Pattern (Placeholder)"
+        type: stack
+        description: "Group stack, then reposition."
+      - time: 238
+        name: "Adds (Placeholder)"
+        type: adds
+        description: "Kill adds quickly."
+      - time: 270
+        name: "Movement Check (Placeholder)"
+        type: movement
+        description: "Continuous movement with dodge sequence."
+  - phase: 3
+    start_time: 360
+    end_time: 560
+    mechanics:
+      - time: 376
+        name: "Raidwide 3 (Placeholder)"
+        type: raidwide
+        description: "Final high-damage raidwide."
+        mitigation_needed: true
+        healing_needed: true
+      - time: 404
+        name: "Tankbuster 2 (Placeholder)"
+        type: tankbuster
+        description: "Final tankbuster."
+        mitigation_needed: true
+      - time: 440
+        name: "Final Positional Sequence (Placeholder)"
+        type: positional
+        description: "Resolve final movement mechanic."
+      - time: 560
+        name: "Hard Enrage"
+        type: enrage
+        description: "Raid wipe if unresolved."

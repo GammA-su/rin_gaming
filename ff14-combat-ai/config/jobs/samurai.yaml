@@ -1,0 +1,125 @@
+job_name: "Samurai"
+abbreviation: "SAM"
+role: "melee_dps"
+gcd_base: 2.5
+
+abilities:
+  hakaze: {type: gcd, cast_time: 0.0, recast: 2.5}
+  jinpu: {type: gcd, cast_time: 0.0, recast: 2.5}
+  shifu: {type: gcd, cast_time: 0.0, recast: 2.5}
+  gekko: {type: gcd, cast_time: 0.0, recast: 2.5}
+  kasha: {type: gcd, cast_time: 0.0, recast: 2.5}
+  yukikaze: {type: gcd, cast_time: 0.0, recast: 2.5}
+  higanbana: {type: gcd, cast_time: 0.0, recast: 2.5, sen_cost: 1}
+  midare_setsugekka: {type: gcd, cast_time: 1.3, recast: 2.5, sen_cost: 3}
+  tenka_goken: {type: gcd, cast_time: 1.3, recast: 2.5, sen_cost: 2}
+  ogi_namikiri: {type: gcd, cast_time: 1.3, recast: 2.5}
+  kaeshi_namikiri: {type: gcd, cast_time: 1.3, recast: 2.5}
+  tsubame_gaeshi: {type: ogcd, recast: 60.0}
+  meikyo_shisui: {type: ogcd, recast: 55.0, charges: 2}
+  ikishoten: {type: ogcd, recast: 120.0}
+  senei: {type: ogcd, recast: 120.0, kenki_cost: 25}
+  shoha: {type: ogcd, recast: 15.0}
+  gyoten: {type: ogcd, recast: 10.0, kenki_cost: 10}
+  yaten: {type: ogcd, recast: 10.0, kenki_cost: 10}
+  hagakure: {type: ogcd, recast: 40.0}
+  meditate: {type: ogcd, recast: 60.0}
+  true_north: {type: ogcd, recast: 45.0, charges: 2}
+  third_eye: {type: ogcd, recast: 15.0}
+  bloodbath: {type: ogcd, recast: 90.0}
+  sprint: {type: ogcd, recast: 60.0}
+
+rotation_text: |
+  Samurai priority:
+  1. Build Sen (setsu, getsu, ka) through combo flow and avoid Sen waste.
+  2. Keep `higanbana` DoT active on primary target.
+  3. Spend 3 Sen on `midare_setsugekka`; pair with `tsubame_gaeshi` when available.
+  4. Manage Kenki to avoid overcap; spend on `senei` and mobility as needed.
+  5. Use `meikyo_shisui` for burst alignment and forced Sen completion.
+  6. Respect positional requirements (`gekko` rear, `kasha` flank); use `true_north` when blocked.
+  7. Use `ikishoten` and `ogi_namikiri` in burst windows.
+
+rotation_priority: |
+  Samurai priority:
+  1. Build Sen (setsu, getsu, ka) through combo flow and avoid Sen waste.
+  2. Keep `higanbana` DoT active on primary target.
+  3. Spend 3 Sen on `midare_setsugekka`; pair with `tsubame_gaeshi` when available.
+  4. Manage Kenki to avoid overcap; spend on `senei` and mobility as needed.
+  5. Use `meikyo_shisui` for burst alignment and forced Sen completion.
+  6. Respect positional requirements (`gekko` rear, `kasha` flank); use `true_north` when blocked.
+  7. Use `ikishoten` and `ogi_namikiri` in burst windows.
+
+priority_rules:
+  - name: higanbana_refresh
+    priority: 100
+    condition: "job_gauge.raw_values.higanbana_remaining < 6"
+    action: "higanbana"
+  - name: midare_at_three_sen
+    priority: 95
+    condition: "job_gauge.raw_values.sen_count >= 3"
+    action: "midare_setsugekka"
+  - name: tsubame_after_midare
+    priority: 92
+    condition: "job_gauge.raw_values.sen_count >= 3"
+    action: "tsubame_gaeshi"
+  - name: kenki_overcap
+    priority: 90
+    condition: "job_gauge.raw_values.kenki >= 80"
+    action: "senei"
+  - name: meikyo_window
+    priority: 88
+    condition: "job_gauge.raw_values.meikyo_shisui_charges >= 1"
+    action: "meikyo_shisui"
+  - name: positional_blocked
+    priority: 82
+    condition: "job_gauge.raw_values.target_position == flank_blocked"
+    action: "true_north"
+
+rules:
+  - name: aoe_escape
+    priority: 112
+    condition: {field: "ground_aoes.0.threatens_player", operator: "==", value: true}
+    action: {type: "dodge", direction: "out"}
+  - name: self_sustain
+    priority: 96
+    condition: {field: "player.hp_pct", operator: "<", value: 0.35}
+    action: {type: "ability", ability_name: "bloodbath"}
+
+gauge_fields:
+  - setsu
+  - getsu
+  - ka
+  - sen_count
+  - kenki
+  - higanbana_remaining
+  - meikyo_shisui_charges
+  - target_position
+  - movement_required
+
+opener:
+  - meikyo_shisui
+  - yukikaze
+  - gekko
+  - kasha
+  - higanbana
+  - ikishoten
+  - midare_setsugekka
+  - tsubame_gaeshi
+  - senei
+  - ogi_namikiri
+  - kaeshi_namikiri
+
+gcd_abilities: [hakaze, jinpu, shifu, gekko, kasha, yukikaze, higanbana, midare_setsugekka, tenka_goken, ogi_namikiri, kaeshi_namikiri]
+ogcd_abilities: [tsubame_gaeshi, meikyo_shisui, ikishoten, senei, shoha, gyoten, yaten, hagakure, meditate, true_north, third_eye, bloodbath, sprint]
+
+defensive_abilities: [third_eye, bloodbath]
+interrupt_abilities: []
+sprint_ability: sprint
+interruptible_casts: []
+dot_ability: higanbana
+dot_refresh_sec: 6.0
+healer_filler:
+melee_combo: [hakaze, jinpu, gekko]
+
+important_buffs: [meikyo_shisui, fugetsu, fuka, true_north]
+important_debuffs: [higanbana_dot]
